@@ -1,0 +1,39 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - path: ./beta.env
+        format: raw
+    environment:
+      CREDENCE_ENV: production
+      CREDENCE_PROXY: caddy
+      SITE_DOMAIN: ${SITE_DOMAIN:?Set SITE_DOMAIN}
+      PUBLIC_ORIGIN: https://${SITE_DOMAIN}
+      HOST: 0.0.0.0
+      PORT: "8000"
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,noexec,nosuid
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 256
+    mem_limit: 768m
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?Set SITE_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - tls_data:/data
+      - proxy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+volumes:
+  tls_data:
+  proxy_config:

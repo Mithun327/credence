@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: credence-beta
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: CREDENCE_ENV
+        value: production
+      - key: CREDENCE_DB_MODE
+        value: postgres
+      - key: DATABASE_URL
+        sync: false
+      - key: CREDENCE_SIGNUPS
+        value: closed
+      - key: GOOGLE_CLIENT_ID
+        sync: false

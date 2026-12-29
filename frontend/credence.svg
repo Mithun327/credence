@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="ruby" x1="0" y1="0" x2=".15" y2="1">
+      <stop stop-color="#761630"/><stop offset=".16" stop-color="#ec5274"/>
+      <stop offset=".3" stop-color="#ffb3c6"/><stop offset=".41" stop-color="#dc315a"/>
+      <stop offset=".68" stop-color="#7f1035"/><stop offset=".83" stop-color="#fd5377"/>
+      <stop offset=".9" stop-color="#faa2bd"/><stop offset="1" stop-color="#b32250"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="12" fill="#fff"/>
+  <path d="M23 19 9 32l14 13M41 19l14 13-14 13" fill="none" stroke="#080b12" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M33.3 12 40 11 30.7 52 24 53Z" fill="url(#ruby)" stroke="#aa1745" stroke-width=".85"/>
+</svg>

@@ -1,0 +1,23 @@
+import edge from '../edge.mjs';
+import assert from 'node:assert/strict';
+const base='https://credence.test', env={API_ORIGIN:'https://test.up.railway.app'};
+const call=(path,options)=>edge.fetch(new Request(base+'/api/'+path,options),env,{waitUntil(){}});
+let calls=[];
+globalThis.fetch=async(url,options)=>{
+ calls.push({url,options});
+ return new Response('ok',{headers:{'Set-Cookie':'sid=test; Secure; HttpOnly'}});
+};
+assert.equal((await call('workspace')).status,401);
+assert.equal(calls[0].url,env.API_ORIGIN+'/api/health');
+assert.equal((await call('workspace',{headers:{cookie:'sid=test'}})).status,200);
+assert.equal(calls[1].options.headers.get('cookie'),'sid=test');
+assert.equal((await call('login',{method:'POST'})).status,403);
+const post={method:'POST',headers:{origin:base,'Content-Length':'2','Content-Type':'application/json'},body:'{}'};
+const r=await call('login',post);
+assert.match(r.headers.get('set-cookie'),/HttpOnly/);
+assert.match(r.headers.get('cache-control'),/no-store/);
+assert.equal(new TextDecoder().decode(calls[2].options.body),'{}');
+globalThis.fetch=async()=>{throw Error()};
+assert.equal((await call('login',post)).status,503);
+assert.equal((await call('workspace')).status,401);
+console.log('PASS offline landing, session forwarding, origin, login payload, cookies, no-store and errors');

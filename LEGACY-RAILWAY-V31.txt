@@ -1,0 +1,74 @@
+HISTORICAL V31 GUIDE — V33 users: use START-HERE.txt instead.
+
+CREDENCE V31  |  Small private beta on free plans
+
+The public homepage can open while the Python API sleeps. Signing in and
+opening an existing session still depend on Railway and Supabase. Free
+quotas apply. Do not enter a card or accept a paid upgrade. If prompted,
+stop. This is a pilot using a threaded Python server and in-memory limits.
+Use test accounts only. The public API also has its own Railway URL.
+The hosting providers terminate HTTPS. Keep all private keys out of Git.
+
+1. Check eligibility before connecting a database.
+Sign in at https://railway.com/verify with GitHub. Limited Trial restricts
+outbound ports and can block Supabase. Check your plan and network access.
+Use only Free or a no-card trial that continues on Free. Watch usage at
+https://railway.com/dashboard. If you run out, the API can stop.
+
+2. Extract this ZIP into a new folder. Keep your local .env elsewhere.
+Create a private GitHub repository named credence-beta. In GitHub Desktop,
+create a new repository, copy the extracted contents into its root, check
+the changed files for secrets, commit and publish privately. Dockerfile,
+wrangler.jsonc, frontend and backend must be at the repository root.
+Never upload .env, beta.env, database backups or a Google client secret.
+
+3. In https://dash.cloudflare.com open Workers & Pages, create a Worker
+from the private GitHub repo. Select Workers Free. Use the root directory,
+name credence-beta, no build command and deploy command
+npx wrangler deploy
+The config serves only frontend as static files. Copy the deployed HTTPS
+workers.dev address without a trailing slash. At this point only the
+homepage should work. Keep the URL private until testing is complete.
+
+4. Use an isolated Supabase test project with the credence_v10 schema
+and roles described in DEPLOY.md. Rotate any exposed database password.
+Back up and test restore before using existing data. Startup can change
+the database. Use the session pooler connection URL with encoded password.
+In Railway create a service from the same GitHub repo. Use Dockerfile,
+one replica, port 8000 and health check /api/health. Before starting,
+set these service variables, replacing the bracketed values.
+
+PORT=8000
+CREDENCE_ENV=production
+CREDENCE_DB_MODE=postgres
+DATABASE_URL=<private Supabase URL>
+PUBLIC_ORIGIN=<exact HTTPS workers.dev address>
+CREDENCE_SIGNUPS=closed
+GOOGLE_CLIENT_ID=<your Google Web client ID if using Google>
+
+Leave admin and assessor IDs empty until you verify the test account IDs.
+Generate a Railway public domain targeting port 8000. Open its /api/health
+and check for ok true and V31. Check network restrictions, schema and
+database credentials if it fails. Never post a screenshot of credentials.
+
+5. In Cloudflare Worker settings add a secret named API_ORIGIN with your
+full https://...up.railway.app address without a trailing slash. Deploy
+the change. In Google Cloud Auth Platform / Clients add the exact Worker
+origin under Authorized JavaScript origins on your Web client. Keep your
+local origins. Only use the Worker address to sign in.
+
+6. Open the Worker address with /api/health and verify V31. Try a
+private browser window. Check the homepage, sign-in and sign-out. To
+create a first Google test user set CREDENCE_BETA_EMAILS to your own
+verified address and CREDENCE_SIGNUPS to google_beta in Railway, redeploy,
+then return to closed after registration. Test two accounts, messages,
+Google login and photo upload before inviting others. Email recovery
+requires working SMTP. No live cloud or OAuth test has been performed.
+Both hosts can build on pushes to the connected branch. Review changes
+before merging. To stop the pilot remove the Worker and stop the Railway
+deployment. Preserve your Supabase data.
+
+Local development is still available using the previous local setup.
+The separate Render and Docker guides are alternatives. Skip them for
+this deployment. Details at https://docs.railway.com/pricing/free-plan
+and https://developers.cloudflare.com/workers/static-assets/

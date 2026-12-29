@@ -1,0 +1,39 @@
+CREDENCE V33 — LAUNCH CANDIDATE
+===============================
+
+This is a continuation of V32, preserving its interface, accounts,
+database structure, builder and recruiter workflows and local test runner.
+No replacement framework, Node.js installation or npm is required.
+
+QUICK START (WINDOWS, FRESH LOCAL TEST DATA)
+1. Extract the entire ZIP into a fresh folder. Do not copy .env or an
+   existing database into the fresh test folder.
+2. Install Python 3.12 or 3.13 (64-bit) from https://www.python.org/downloads/
+   if you don't have Python. The Windows Python launcher (py) is required.
+3. Double-click START-LOCAL.cmd. It creates a private virtual environment,
+   installs Python requirements and starts the app on 127.0.0.1:8033.
+   The first run needs internet access for package installation.
+4. Visit http://127.0.0.1:8033 . Register a test recruiter and a test builder
+   (use separate browser profiles). No email delivery is enabled locally.
+5. Recruiter: My Sprints > Publish challenge > Evidence review. Complete
+   the brief. Builder: Explore Sprints > join > submit a project link and
+   evidence. Recruiter: Submissions > Inspect > update the hiring decision.
+   Try messages, profiles, interviews and light/dark mode.
+6. Close with Ctrl+C. The local test accounts and work are saved in
+   backend/credence.db. This local database is NOT your live database.
+
+For V32 runnable assessment practice using trusted sample files ONLY,
+use START-V32.cmd from a separate clean extraction; see V32.txt. Do not
+expose this worker to public traffic. The public build displays and enforces
+the paused state instead of silently queuing an upload.
+
+PUBLIC HOSTING — SEE LAUNCH-V33.md
+The files include a Render Docker Blueprint for a public HTTPS address,
+with persistent Supabase PostgreSQL. The hosting configuration requires
+your GitHub repository, Render account, PostgreSQL connection and verified
+sign-in configuration. Never paste secrets into chat or Git. Prepare a
+separate staging database; don't overwrite your previous installation.
+
+This ZIP is a tested local launch candidate, not a deployed public service.
+No public URL, real PostgreSQL test, live email/OAuth test, public runner
+security review or production load/security certification has been completed.

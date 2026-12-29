@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cart test</title>
+<style>body{font:18px system-ui;margin:10%;background:#101421;color:white}button{padding:12px;border-radius:15px;color:white;background:#355cee;border:none}</style>
+<h1>Field notes</h1><p id="total">Cart: 0</p><button id="add">Add notebook</button> <button id="reset">Reset</button>
+<script>let n=0;function render(){document.querySelector('#total').textContent='Cart: '+n}
+document.querySelector('#add').onclick=()=>{n++;render()};
+document.querySelector('#reset').onclick=()=>{n=0;render()};</script></html>
